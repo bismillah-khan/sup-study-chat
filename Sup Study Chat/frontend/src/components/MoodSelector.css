@@ -1,0 +1,156 @@
+/* MoodSelector Component Styles */
+
+.mood-selector {
+  position: relative;
+  display: inline-block;
+}
+
+.mood-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.mood-button:hover:not(.disabled) {
+  border-color: #667eea;
+  background-color: #f9fafb;
+}
+
+.mood-button:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.mood-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #f3f4f6;
+}
+
+.mood-icon {
+  font-size: 1.1rem;
+}
+
+.mood-label {
+  font-weight: 600;
+}
+
+.mood-arrow {
+  font-size: 0.7rem;
+  transition: transform 0.2s ease;
+  margin-left: 0.25rem;
+}
+
+.mood-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+.mood-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 280px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  animation: dropdownFadeIn 0.2s ease;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mood-dropdown-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mood-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.mood-option:last-child {
+  border-bottom: none;
+}
+
+.mood-option:hover {
+  background-color: #f9fafb;
+}
+
+.mood-option.active {
+  background-color: #ede9fe;
+}
+
+.mood-option-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.mood-option-content {
+  flex: 1;
+}
+
+.mood-option-label {
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+}
+
+.mood-option-description {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.mood-option-check {
+  color: #667eea;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .mood-button {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .mood-label {
+    display: none;
+  }
+
+  .mood-dropdown {
+    min-width: 240px;
+  }
+}

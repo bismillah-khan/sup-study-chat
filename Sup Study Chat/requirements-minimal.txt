@@ -1,0 +1,19 @@
+# Minimal Python requirements for Sup Study Chat
+# Backend is Node.js - Python only used for optional model download scripts
+
+# Core model downloading
+transformers>=4.30.0
+sentence-transformers>=2.2.0
+
+# PyTorch (CPU-only for transformer models)
+torch>=2.0.0
+
+# Standard utilities
+requests>=2.28.0
+tqdm>=4.65.0
+python-dotenv>=1.0.0
+
+# Note: All backend AI/API functionality runs in Node.js
+# These packages are ONLY for the optional model download scripts:
+# - download_model.py (downloads GGUF models via urllib - no deps needed)
+# - scripts/download_models.py (downloads HuggingFace models via transformers)
